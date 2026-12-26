@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<openbox_menu>
+  <menu id="root-menu" label="MarderLinuxOS">
+    <item label="Search programs"><action name="Execute" command="fuzzel"/></item>
+    <item label="Terminal"><action name="Execute" command="foot"/></item>
+    <item label="System information"><action name="Execute" command="foot --hold fastfetch"/></item>
+    <separator/>
+    <menu id="background-menu" label="Background">
+      <item label="Aurora"><action name="Execute" command="marder-background Aurora"/></item>
+      <item label="Clouds"><action name="Execute" command="marder-background Clouds"/></item>
+      <item label="Den"><action name="Execute" command="marder-background Den"/></item>
+      <item label="Ember"><action name="Execute" command="marder-background Ember"/></item>
+      <item label="Facets"><action name="Execute" command="marder-background Facets"/></item>
+      <item label="Firefly"><action name="Execute" command="marder-background Firefly"/></item>
+      <item label="Forest"><action name="Execute" command="marder-background Forest"/></item>
+      <item label="Hill"><action name="Execute" command="marder-background Hill"/></item>
+      <item label="Islands"><action name="Execute" command="marder-background Islands"/></item>
+      <item label="Line"><action name="Execute" command="marder-background Line"/></item>
+      <item label="Meadow"><action name="Execute" command="marder-background Meadow"/></item>
+      <item label="Mountains"><action name="Execute" command="marder-background Mountains"/></item>
+      <item label="Night"><action name="Execute" command="marder-background Night"/></item>
+      <item label="Paper"><action name="Execute" command="marder-background Paper"/></item>
+      <item label="Pixel"><action name="Execute" command="marder-background Pixel"/></item>
+      <item label="Pond"><action name="Execute" command="marder-background Pond"/></item>
+      <item label="Rain"><action name="Execute" command="marder-background Rain"/></item>
+      <item label="Ribbon"><action name="Execute" command="marder-background Ribbon"/></item>
+      <item label="Snowflake"><action name="Execute" command="marder-background Snowflake"/></item>
+      <item label="Waterfall"><action name="Execute" command="marder-background Waterfall"/></item>
+      <item label="Winter"><action name="Execute" command="marder-background Winter"/></item>
+    </menu>
+    <item label="Load settings again"><action name="Reconfigure"/></item>
+    <item label="Lock"><action name="Execute" command="marder-lock"/></item>
+    <item label="Log out"><action name="Exit"/></item>
+    <item label="Restart"><action name="Execute" command="foot systemctl reboot"/></item>
+    <item label="Shut down"><action name="Execute" command="foot systemctl poweroff"/></item>
+  </menu>
+</openbox_menu>
