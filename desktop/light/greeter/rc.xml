@@ -1,4 +1,12 @@
 <?xml version="1.0"?>
 <labwc_config>
   <theme><name>Marder</name></theme>
+  <!-- Without entries here, labwc uses its own shortcuts, and one of them opens a terminal -->
+  <keyboard>
+    <keybind key="XF86MonBrightnessUp"><action name="Execute" command="brightnessctl set 5%+"/></keybind>
+    <keybind key="XF86MonBrightnessDown"><action name="Execute" command="brightnessctl --min-value=1 set 5%-"/></keybind>
+  </keyboard>
+  <mouse>
+    <context name="Root"><mousebind button="Right" action="Press"><action name="None"/></mousebind></context>
+  </mouse>
 </labwc_config>

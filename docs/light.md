@@ -41,7 +41,7 @@ X11 programs need `sudo emperor install xwayland` there. Start the desktop again
 | Print | Picture of the screen |
 | Super + Shift + S | Picture of a part of the screen |
 
-Pictures of the screen are saved in `Pictures` in your home directory and can be pasted right away. The keys for volume and brightness work as printed on the keyboard.
+Pictures of the screen are saved in your folder for pictures and can be pasted right away. The keys for volume and brightness work as printed on the keyboard.
 
 The screen locks after ten minutes and before the computer sleeps. Type your password and press Enter to unlock it. The ring in the middle lights up with every key and turns red if the password was wrong.
 

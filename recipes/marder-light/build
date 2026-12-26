@@ -14,6 +14,11 @@ install -d "$1/usr/lib/systemd/system-preset"
 printf 'enable sddm.service\nenable avahi-daemon.service\n' > "$1/usr/lib/systemd/system-preset/80-marder-light.preset"
 mkdir -p "$1/usr/lib/systemd/coredump.conf.d" "$1/etc/nftables.d"
 printf '[Coredump]\nProcessSizeMax=256M\nExternalSizeMax=256M\n' > "$1/usr/lib/systemd/coredump.conf.d/50-marder-light.conf"
+# A program that does not react must not hold up the shutdown for minutes
+for part in system/user@.service.d user.conf.d system.conf.d; do mkdir -p "$1/usr/lib/systemd/$part"; done
+printf '[Service]\nTimeoutStopSec=20s\n' > "$1/usr/lib/systemd/system/user@.service.d/50-marder-light.conf"
+printf '[Manager]\nDefaultTimeoutStopSec=10s\n' > "$1/usr/lib/systemd/user.conf.d/50-marder-light.conf"
+printf '[Manager]\nDefaultTimeoutStopSec=30s\n' > "$1/usr/lib/systemd/system.conf.d/50-marder-light.conf"
 # Finds printers and other computers of the local network by name
 cat > "$1/etc/nftables.d/marder-light-mdns.nft" <<'EOF'
 add rule inet filter input ip daddr 224.0.0.251 udp dport 5353 accept
