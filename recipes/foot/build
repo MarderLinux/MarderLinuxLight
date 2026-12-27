@@ -1,7 +1,7 @@
 meson setup build --prefix=/usr --sbindir=bin --libdir=lib --libexecdir=lib --sysconfdir=/etc --localstatedir=/var \
 	--buildtype=release --wrap-mode=nodownload \
 	-Dwerror=false -Ddocs=disabled -Dterminfo=disabled -Dgrapheme-clustering=enabled -Dutmp-backend=none
-ninja -C build
+ninja -C build -j "$JOBS"
 DESTDIR="$1" ninja -C build install
 # The settings of MarderLinuxOS come with the package marder-desktop
 mkdir -p "$1/usr/share/doc/foot"
