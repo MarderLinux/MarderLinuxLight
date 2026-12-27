@@ -1,6 +1,6 @@
 meson setup build --prefix=/usr --libdir=lib --libexecdir=lib --sysconfdir=/etc --buildtype=release --wrap-mode=nodownload \
 	-Dsd-bus-provider=libsystemd -Dsystemd=enabled -Dman-pages=disabled
-ninja -C build
+ninja -C build -j "$JOBS"
 DESTDIR="$1" ninja -C build install
 # A list asks which screen or window a program may see
 mkdir -p "$1/etc/xdg/xdg-desktop-portal-wlr"
