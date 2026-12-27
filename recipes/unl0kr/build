@@ -12,7 +12,7 @@ grep -q '\.layout = NULL' lv_conf.h
 # The manual needs another program
 sed -i '/^scdoc = /,$d' meson.build
 meson setup build --prefix=/usr --sysconfdir=/etc --buildtype=release --wrap-mode=nodownload -Dwith-drm=disabled
-ninja -C build
+ninja -C build -j "$JOBS"
 DESTDIR="$1" ninja -C build install
 cat > "$1/etc/unl0kr.conf" <<'EOF'
 # Run marder-initramfs after a change
