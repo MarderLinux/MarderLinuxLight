@@ -2,7 +2,7 @@
 meson setup build --prefix=/usr --sbindir=bin --libdir=lib --libexecdir=lib --sysconfdir=/etc --localstatedir=/var \
 	--buildtype=release --wrap-mode=nodownload \
 	-Dwerror=false -Dxwayland=enabled -Dsvg=disabled -Dicon=disabled -Dman-pages=disabled
-ninja -C build
+ninja -C build -j "$JOBS"
 DESTDIR="$1" ninja -C build install
 # marder-desktop has its own entry with the right keyboard
 rm -f "$1/usr/share/wayland-sessions/labwc.desktop"
